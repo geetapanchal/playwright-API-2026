@@ -5,18 +5,24 @@ pipeline {
         stage('Build') {
             agent {
                 docker {
-                    image 'node:18-alpine'
+                    image 'mcr.microsoft.com/playwright:v1.65.1-noble'
                     reuseNode true
                 }
             }
             steps {
                 sh '''
-                    ls -la
+                    echo "Checking Node and NPM versions"
                     node --version
                     npm --version
+
+                    echo "Configuring NPM cache"
+                    export npm_config_cache="$WORKSPACE/.npm-cache"
+
+                    echo "Installing dependencies"
                     npm ci
-                    npm run build
-                    ls -la
+
+                    echo "Running Playwright tests"
+                    npx playwright test
                 '''
             }
         }
