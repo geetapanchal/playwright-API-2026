@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /Users/geeta_panchal/.vscode/extensions/psl.pslgraphiq-vscode-1.7.5/out/claude/hookGuard.js search",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /Users/geeta_panchal/.vscode/extensions/psl.pslgraphiq-vscode-1.7.5/out/claude/hookGuard.js read",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

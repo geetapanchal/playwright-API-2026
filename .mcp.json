@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "graphiq": {
+      "command": "node",
+      "args": [
+        "/Users/geeta_panchal/.vscode/extensions/psl.pslgraphiq-vscode-1.7.5/out/mcp/server.js",
+        "/Users/geeta_panchal/Drive/dDrive/PlaywrightJS/playwrightZeroToHero/playwright-API-2026"
+      ]
+    }
+  }
+}
