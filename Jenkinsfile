@@ -14,6 +14,8 @@ pipeline {
             here build stage can be completely commented because we are not cleaning workspace and build 
             is reused. we have set  reuseNode true hence earlier workspace is reused and not cleaned and
             no need to create build every time
+            PLAYWRIGHT_JUNIT_OUTPUT_NAME=test-results/results.xml npx playwright test tests/API-Post-Request.spec.ts --project chromium --reporter=junit
+                
         */
         stage('Build') {
             agent {
@@ -36,9 +38,7 @@ pipeline {
 
                     echo "Running Playwright tests"
                     npx playwright test tests/API-Post-Request.spec.ts --project chromium --reporter=html
-                '''
-                //PLAYWRIGHT_JUNIT_OUTPUT_NAME=test-results/results.xml npx playwright test tests/API-Post-Request.spec.ts --project chromium --reporter=junit
-                    
+                '''    
             }
         }
     }
