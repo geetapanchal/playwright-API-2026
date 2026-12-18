@@ -1,5 +1,11 @@
 pipeline {
-    agent any
+     agent any
+    
+    // Available to all stages and steps
+    environment {
+        TESTUSER=admin@abc.com
+        TESTPASSWORD=asDF!@34 
+    }
 
     stages {
         stage('Build') {

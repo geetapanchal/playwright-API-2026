@@ -5,10 +5,10 @@ test('post and delete request', async ({ page, request }) => {
 
     console.log(process.env.TESTUSER)
     // POST using API
-    // const loginresponse = await request.post('https://conduit-api.bondaracademy.com/api/users/login', {
-    //     data: { "user": { "email": process.env.TESTUSER, "password": process.env.TESTPASSWORD } }
-      const loginresponse = await request.post('https://conduit-api.bondaracademy.com/api/users/login', {
-        data: { "user": { "email": 'admin@abc.com', "password": 'asDF!@34' } }
+    const loginresponse = await request.post('https://conduit-api.bondaracademy.com/api/users/login', {
+        data: { "user": { "email": process.env.TESTUSER, "password": process.env.TESTPASSWORD } }
+    //   const loginresponse = await request.post('https://conduit-api.bondaracademy.com/api/users/login', {
+    //     data: { "user": { "email": 'admin@abc.com', "password": 'asDF!@34' } }
     })
 
     expect(loginresponse.status()).toBe(200)
