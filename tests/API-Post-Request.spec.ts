@@ -25,10 +25,10 @@ test('post and delete request', async ({ page, request }) => {
     expect(articleResponse.status()).toBe(201)
 
     await page.goto('/')
-    await page.getByRole('link',{name:'Sign in'}).click()
-    await page.getByPlaceholder('Email').fill(process.env.TESTUSER!)
-    await page.getByPlaceholder('Password').fill(process.env.TESTPASSWORD!)
-    await page.getByRole('button',{name:'Sign in'}).click()
+    // await page.getByRole('link',{name:'Sign in'}).click()
+    // await page.getByPlaceholder('Email').fill(process.env.TESTUSER!)
+    // await page.getByPlaceholder('Password').fill(process.env.TESTPASSWORD!)
+    // await page.getByRole('button',{name:'Sign in'}).click()
     await expect(page.locator('.article-preview').first().locator('h1')).toContainText('one')
     await expect(page.locator('.article-preview').first().locator('p')).toContainText('one')
 
