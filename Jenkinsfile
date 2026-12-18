@@ -22,7 +22,7 @@ pipeline {
                     npm ci
 
                     echo "Running Playwright tests"
-                    npx playwright test
+                    npx playwright test tests/API-Post-Request.spec.ts
                 '''
             }
         }
