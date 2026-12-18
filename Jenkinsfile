@@ -9,6 +9,12 @@ pipeline {
     }
 
     stages {
+        // This is a comment - add details about the stage here
+        /* 
+            here build stage can be completely commented because we are not cleaning workspace and build 
+            is reused. we have set  reuseNode true hence earlier workspace is reused and not cleaned and
+            no need to create build every time
+        */
         stage('Build') {
             agent {
                 docker {
@@ -37,6 +43,7 @@ pipeline {
     post {
         always {
             junit 'test-results/results.xml'
+            publishHTML([allowMissing: false, alwaysLinkToLastBuild: false, icon: '', keepAll: false, reportDir: 'playwright-report', reportFiles: 'index.html', reportName: 'Playwright HTML Report', reportTitles: '', useWrapperFileDirectly: true])
         }
     }
 }
