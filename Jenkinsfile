@@ -29,14 +29,14 @@ pipeline {
                     npm ci
 
                     echo "Running Playwright tests"
-                    npx playwright test tests/API-Post-Request.spec.ts --project chromium
+                    PLAYWRIGHT_JUNIT_OUTPUT_NAME=test-results/results.xml npx playwright test tests/API-Post-Request.spec.ts --project chromium --reporter=junit
                 '''
             }
         }
     }
     post {
         always {
-            junit 'test-result/junit.xml'
+            junit 'test-result/result.xml'
         }
     }
 }
