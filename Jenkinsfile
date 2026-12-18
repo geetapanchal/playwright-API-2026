@@ -3,6 +3,7 @@ pipeline {
     
     // Available to all stages and steps
     environment {
+        URL='https://conduit.bondaracademy.com/'
         TESTUSER='admin@abc.com'
         TESTPASSWORD='asDF!@34'
     }
