@@ -36,7 +36,7 @@ pipeline {
     }
     post {
         always {
-            junit 'test-result/result.xml'
+            junit 'test-result/results.xml'
         }
     }
 }
