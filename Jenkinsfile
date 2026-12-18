@@ -3,8 +3,8 @@ pipeline {
     
     // Available to all stages and steps
     environment {
-        TESTUSER=admin@abc.com
-        TESTPASSWORD=asDF!@34 
+        TESTUSER='admin@abc.com'
+        TESTPASSWORD='asDF!@34'
     }
 
     stages {
