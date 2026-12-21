@@ -6,6 +6,7 @@ pipeline {
         baseURL='https://conduit.bondaracademy.com/'
         TESTUSER='admin@abc.com'
         TESTPASSWORD='asDF!@34'
+        GITHUB_TOKEN = credentials('github-token')
     }
 
     stages {
@@ -17,6 +18,12 @@ pipeline {
             PLAYWRIGHT_JUNIT_OUTPUT_NAME=test-results/results.xml npx playwright test tests/API-Post-Request.spec.ts --project chromium --reporter=junit
                 
         */
+        stage('Docker') {
+            steps {
+                sh 'docker build -t my-playwright .'
+            }
+
+        }
         stage('Build') {
             agent {
                 docker {
