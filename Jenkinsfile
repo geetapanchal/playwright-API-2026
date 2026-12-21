@@ -27,7 +27,7 @@ pipeline {
         stage('Build') {
             agent {
                 docker {
-                    image 'mcr.microsoft.com/playwright:v1.65.1-noble'
+                    image 'my-playwright'
                     reuseNode true
                 }
             }
@@ -39,9 +39,6 @@ pipeline {
 
                     echo "Configuring NPM cache"
                     export npm_config_cache="$WORKSPACE/.npm-cache"
-
-                    echo "Installing dependencies"
-                    npm ci
 
                     echo "Running Playwright tests"
                     npx playwright test tests/API-Post-Request.spec.ts --project chromium --reporter=html
