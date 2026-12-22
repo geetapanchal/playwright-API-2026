@@ -18,31 +18,36 @@ pipeline {
             PLAYWRIGHT_JUNIT_OUTPUT_NAME=test-results/results.xml npx playwright test tests/API-Post-Request.spec.ts --project chromium --reporter=junit
                 
         */
-        stage('Docker') {
+        stage('Build Docker Image') {
             steps {
-                sh 'docker build -t my-playwright .'
+                sh '''
+                    echo "Building custom Playwright image"
+                    docker build -t my-playwright:v1 .
+                '''
             }
-
         }
-        stage('Build') {
+        stage('Run Playwright Tests') {
             agent {
                 docker {
-                    image 'my-playwright'
+                    image 'my-playwright:v1'
                     reuseNode true
                 }
             }
             steps {
                 sh '''
-                    echo "Checking Node and NPM versions"
+                    echo "Checking Node version"
                     node --version
+
+                    echo "Checking NPM version"
                     npm --version
 
-                    echo "Configuring NPM cache"
-                    export npm_config_cache="$WORKSPACE/.npm-cache"
-
                     echo "Running Playwright tests"
-                    npx playwright test tests/API-Post-Request.spec.ts --project chromium --reporter=html
-                '''    
+
+                    npx playwright test \
+                      tests/API-Post-Request.spec.ts \
+                      --project=chromium \
+                      --reporter=html
+                '''
             }
         }
     }
