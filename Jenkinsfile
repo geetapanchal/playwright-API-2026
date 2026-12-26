@@ -4,7 +4,6 @@ pipeline {
         baseURL='https://conduit.bondaracademy.com/'
         TESTUSER='admin@abc.com'
         TESTPASSWORD='asDF!@34'
-
     }
 
     stages {
@@ -19,7 +18,7 @@ pipeline {
             }
 
             steps {
-                withCredentials([usernamePassword(credentialsId: 'my-aws', passwordVariable: '', usernameVariable: 'AWS_ACCESS_KEY_ID')]) {
+                withCredentials([usernamePassword(credentialsId: 'my-aws', passwordVariable: 'AWS_SECRET_ACCESS_KEY', usernameVariable: 'AWS_ACCESS_KEY_ID')]) {{
                     sh '''
                         echo "Checking AWS CLI version"
                         aws --version
