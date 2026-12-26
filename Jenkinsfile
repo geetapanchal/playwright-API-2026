@@ -2,11 +2,6 @@ pipeline {
      agent any
     
     // Available to all stages and steps
-    environment {
-        baseURL='https://conduit.bondaracademy.com/'
-        TESTUSER='admin@abc.com'
-        TESTPASSWORD='asDF!@34'
-    }
 
      stages {
 
