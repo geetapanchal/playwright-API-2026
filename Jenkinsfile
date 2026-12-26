@@ -9,29 +9,24 @@ pipeline {
         GITHUB_TOKEN = credentials('github-token')
     }
 
-    stages {
-        // This is a comment - add details about the stage here
-        /* 
-            here build stage can be completely commented because we are not cleaning workspace and build 
-            is reused. we have set  reuseNode true hence earlier workspace is reused and not cleaned and
-            no need to create build every time
-            PLAYWRIGHT_JUNIT_OUTPUT_NAME=test-results/results.xml npx playwright test tests/API-Post-Request.spec.ts --project chromium --reporter=junit
-                
-        */
+     stages {
+
         stage('AWS') {
             agent {
                 docker {
                     image 'amazon/aws-cli'
-                    args "--entrypoint=''"
+                    args '--entrypoint=""'
                     reuseNode true
                 }
             }
+
             steps {
-                sh ''' 
+                sh '''
                     aws --version
                 '''
             }
         }
+
         stage('Build Docker Image') {
             steps {
                 sh '''
@@ -40,6 +35,7 @@ pipeline {
                 '''
             }
         }
+
         stage('Run Playwright Tests') {
             agent {
                 docker {
@@ -47,6 +43,7 @@ pipeline {
                     reuseNode true
                 }
             }
+
             steps {
                 sh '''
                     echo "Checking Node version"
@@ -58,24 +55,27 @@ pipeline {
                     echo "Running Playwright tests"
 
                     npx playwright test \
-                      tests/API-Post-Request.spec.ts \
-                      --project=chromium \
-                      --reporter=html
+                        tests/API-Post-Request.spec.ts \
+                        --project=chromium \
+                        --reporter=html
                 '''
+            }
+
+            // IMPORTANT: Post block is inside this stage
+            post {
+                always {
+                    publishHTML(target: [
+                        allowMissing: false,
+                        alwaysLinkToLastBuild: true,
+                        keepAll: true,
+                        reportDir: 'playwright-report',
+                        reportFiles: 'index.html',
+                        reportName: 'Playwright HTML Report',
+                        useWrapperFileDirectly: false
+                    ])
+                }
             }
         }
     }
-    post {
-    always {
-        publishHTML(target: [
-            allowMissing: false,
-            alwaysLinkToLastBuild: true,
-            keepAll: true,
-            reportDir: 'playwright-report',
-            reportFiles: 'index.html',
-            reportName: 'Playwright HTML Report',
-            useWrapperFileDirectly: false
-        ])
-    }
-}
+
 }
