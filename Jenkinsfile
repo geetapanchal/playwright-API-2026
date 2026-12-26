@@ -26,7 +26,7 @@ pipeline {
                 }
             }
             steps {
-                ssh ''' 
+                sh ''' 
                     aws --version
                 '''
             }
