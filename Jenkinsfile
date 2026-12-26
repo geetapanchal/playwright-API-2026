@@ -7,19 +7,6 @@ pipeline {
     }
 
     stages {
-
-        stage('AWS') {
-            agent {
-                docker {
-                    image 'amazon/aws-cli:latest'
-                    args '--entrypoint=""'
-                    reuseNode true
-                }
-            }
-
-
-        }
-
         stage('Build Docker Image') {
             steps {
                 sh '''
@@ -87,7 +74,14 @@ pipeline {
                 }
             }
         }
-        stage('AWS upload report') {
+        stage('AWS') {
+            agent {
+                docker {
+                    image 'amazon/aws-cli:latest'
+                    args '--entrypoint=""'
+                    reuseNode true
+                }
+            }
             steps {
                 withCredentials([usernamePassword(credentialsId: 'my-aws', passwordVariable: 'AWS_SECRET_ACCESS_KEY', usernameVariable: 'AWS_ACCESS_KEY_ID')]) {
                     sh '''
