@@ -6,7 +6,6 @@ pipeline {
         baseURL='https://conduit.bondaracademy.com/'
         TESTUSER='admin@abc.com'
         TESTPASSWORD='asDF!@34'
-        GITHUB_TOKEN = credentials('github-token')
     }
 
      stages {
