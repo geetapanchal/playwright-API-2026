@@ -18,6 +18,19 @@ pipeline {
             PLAYWRIGHT_JUNIT_OUTPUT_NAME=test-results/results.xml npx playwright test tests/API-Post-Request.spec.ts --project chromium --reporter=junit
                 
         */
+        stage('AWS') {
+            agent {
+                docker {
+                    image 'amazon/aws-cli'
+                    args "--entrypoint=''"
+                }
+            }
+            steps {
+                ssh ''' 
+                    aws --version
+                '''
+            }
+        }
         stage('Build Docker Image') {
             steps {
                 sh '''
