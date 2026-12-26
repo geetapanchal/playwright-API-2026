@@ -73,17 +73,6 @@ pipeline {
                         --reporter=html
                 '''
             }
-            steps {
-                withCredentials([usernamePassword(credentialsId: 'my-aws', passwordVariable: 'AWS_SECRET_ACCESS_KEY', usernameVariable: 'AWS_ACCESS_KEY_ID')]) {
-                    sh '''
-                        echo "Checking AWS CLI version"
-                        aws --version
-                        aws s3 cp myplaywright-reportDir s3://learn-jenkins-202612260840/ --recursiv
-                    '''
-                }
-
-            }
-
             post {
                 always {
                     publishHTML(target: [
@@ -96,6 +85,18 @@ pipeline {
                         useWrapperFileDirectly: false
                     ])
                 }
+            }
+        }
+        stage('AWS upload report') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'my-aws', passwordVariable: 'AWS_SECRET_ACCESS_KEY', usernameVariable: 'AWS_ACCESS_KEY_ID')]) {
+                    sh '''
+                        echo "Checking AWS CLI version"
+                        aws --version
+                        aws s3 cp myplaywright-reportDir s3://learn-jenkins-202612260840/ --recursiv
+                    '''
+                }
+
             }
         }
     }
