@@ -46,6 +46,10 @@ pipeline {
                     echo "NPM cache location:"
                     npm config get cache
 
+                    echo "Configuring JUnit XML output"
+                    export PLAYWRIGHT_JUNIT_OUTPUT_NAME="test-results/results.xml"
+
+
                     echo "Checking Playwright installation"
                     if [ ! -x node_modules/.bin/playwright ]; then
                         echo "Playwright is not installed in the workspace."
@@ -57,11 +61,17 @@ pipeline {
                     npx --no-install playwright test \
                         tests/API-Post-Request.spec.ts \
                         --project=chromium \
-                        --reporter=html
+                        --reporter=html,junit
                 '''
             }
             post {
                 always {
+                    // Publish JUnit XML results
+                    junit(
+                        testResults: 'test-results/results.xml',
+                        allowEmptyResults: false
+                    )
+                    
                     publishHTML(target: [
                         allowMissing: true,
                         alwaysLinkToLastBuild: true,
@@ -71,6 +81,11 @@ pipeline {
                         reportName: 'Playwright HTML Report',
                         useWrapperFileDirectly: false
                     ])
+                    // Publish JUnit XML results
+                    junit(
+                        testResults: 'test-results/results.xml',
+                        allowEmptyResults: false
+                    )
                 }
             }
         }
