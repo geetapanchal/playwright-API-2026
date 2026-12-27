@@ -102,7 +102,7 @@ pipeline {
                     sh '''
                         echo "Checking AWS CLI version"
                         aws --version
-                        aws s3 cp playwright-report s3://learn-jenkins-202612260840/ --recursiv
+                        aws s3 sync playwright-report s3://learn-jenkins-202612260840/
                     '''
                 }
 
